@@ -126,7 +126,10 @@ func upgradeWebSocketRequest(w http.ResponseWriter, r *http.Request, logger *cus
 		return
 	}
 	defer cliConn.Close()
-	if srvConn, _, err = websocket.DefaultDialer.Dial("ws"+upstreamURL[strings.Index(upstreamURL, ":"):]+r.URL.String(), webSocketSafeHeader(r.Header)); logger.Error(err, "dial") {
+	// immich v4 rejects cookie-authenticated requests whose Origin and Host differ
+	upstreamHeader := webSocketSafeHeader(r.Header)
+	upstreamHeader.Set("Host", r.Host)
+	if srvConn, _, err = websocket.DefaultDialer.Dial("ws"+upstreamURL[strings.Index(upstreamURL, ":"):]+r.URL.String(), upstreamHeader); logger.Error(err, "dial") {
 		return
 	}
 	defer srvConn.Close()

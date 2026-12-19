@@ -177,7 +177,6 @@ func handleRequest(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
-	r.Host = remote.Host
 	proxy.ServeHTTP(w, r)
 }
 

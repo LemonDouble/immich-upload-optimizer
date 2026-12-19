@@ -181,6 +181,7 @@ func newJob(r *http.Request, w http.ResponseWriter, logger *customLogger) error 
 		checkReq, err := http.NewRequest("POST", upstreamURL+"/api/assets/bulk-upload-check", bytes.NewReader(checkBody))
 		if err == nil {
 			checkReq.Header = r.Header.Clone()
+			checkReq.Host = r.Host
 			checkReq.Header.Set("Content-Type", "application/json")
 			resp, err := getHTTPclient().Do(checkReq)
 			if err == nil {
@@ -261,6 +262,7 @@ func requireUploadPermission(w http.ResponseWriter, r *http.Request) error {
 		return fmt.Errorf("auth check: %w", err)
 	}
 	checkReq.Header = r.Header.Clone()
+	checkReq.Host = r.Host
 	checkReq.Header.Set("Content-Type", "application/json")
 	resp, err := getHTTPclient().Do(checkReq)
 	if err != nil {
@@ -332,6 +334,7 @@ func uploadUpstream(w http.ResponseWriter, r *http.Request, file io.ReadSeeker, 
 		return fmt.Errorf("unable to create POST request: %w", err)
 	}
 	req.Header = r.Header
+	req.Host = r.Host
 	req.Header.Set("Content-Type", multipartWriter.FormDataContentType())
 	// Send the request to the upstream server
 	resp, err := getHTTPclient().Do(req)

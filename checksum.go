@@ -182,6 +182,7 @@ func replaceBulkUploadCheck(w http.ResponseWriter, r *http.Request, logger *cust
 		return err
 	}
 	req.Header = r.Header
+	req.Host = r.Host
 	var resp *http.Response
 	if resp, err = getHTTPclient().Do(req); logger.Error(err, "getHTTPclient.Do") {
 		return err
@@ -248,6 +249,7 @@ func (replacer Replacer) Replace() (err error) {
 		return
 	}
 	req.Header = r.Header
+	req.Host = r.Host
 	req.Body = r.Body
 	if resp, err = getHTTPclient().Do(req); logger.Error(err, "getHTTPclient.Do") {
 		return
