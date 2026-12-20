@@ -165,6 +165,13 @@ func handleRequest(w http.ResponseWriter, r *http.Request) {
 		logger.SetErrPrefix("job err")
 		logger.Error(err, "")
 		return
+	case isResumableUpload(r):
+		// Forwarding these would silently store unconverted originals.
+		// Must stay 500: the ingress 5xx alert that reports this ignores 501.
+		logger.SetErrPrefix("resumable upload")
+		logger.Error(errors.New("not supported, upload blocked"), "")
+		http.Error(w, "resumable uploads are not supported by immich-upload-optimizer", http.StatusInternalServerError)
+		return
 	case isBulkUploadCheck(r):
 		if err = replaceBulkUploadCheck(w, r, logger); err == nil {
 			return

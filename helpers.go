@@ -27,6 +27,10 @@ func isAssetsUpload(r *http.Request) bool {
 	return r.Method == "POST" && r.URL.Path == "/api/assets" && strings.HasPrefix(r.Header.Get("Content-Type"), "multipart/form-data")
 }
 
+func isResumableUpload(r *http.Request) bool {
+	return r.URL.Path == "/api/uploads" || strings.HasPrefix(r.URL.Path, "/api/uploads/")
+}
+
 func isStreamSync(r *http.Request) bool {
 	return r.Method == "POST" && r.URL.Path == "/api/sync/stream"
 }
